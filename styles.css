@@ -1,0 +1,167 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#ffd6e7;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  transition:background 2s ease;
+}
+
+body.dark{
+  background:black;
+}
+
+.scene{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  position:relative;
+}
+
+#tulip{
+  position:absolute;
+  bottom:50px;
+  cursor:pointer;
+}
+
+/* Pulso SOLO pétalos */
+
+.pulse{
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.05); }
+  100%{ transform:scale(1); }
+}
+
+/* Flor */
+
+.tulip-flower{
+  position:relative;
+  width:130px;
+  height:150px;
+}
+
+.petal{
+  position:absolute;
+  bottom:0;
+  width:65px;
+  height:135px;
+  background:linear-gradient(#ff0033,#a80022);
+  border-radius:50% 50% 15% 15%;
+  transition:1.5s ease;
+}
+
+.petal.left{
+  left:0;
+  transform:rotate(-12deg);
+}
+
+.petal.center{
+  left:32px;
+  z-index:2;
+}
+
+.petal.right{
+  right:0;
+  transform:rotate(12deg);
+}
+
+/* Flor abierta */
+
+#tulip.open .petal.left{
+  transform:rotate(-50deg) translateX(-25px);
+}
+
+#tulip.open .petal.right{
+  transform:rotate(50deg) translateX(25px);
+}
+
+#tulip.open .petal.center{
+  transform:translateY(-30px) scale(1.15);
+}
+
+/* Tallo */
+
+.stem{
+  width:14px;
+  height:200px;
+  background:linear-gradient(#00ff55,#009933);
+  margin:auto;
+  border-radius:10px;
+}
+
+/* Hojas */
+
+.leaf{
+  width:90px;
+  height:40px;
+  background:linear-gradient(#00ff55,#009933);
+  border-radius:50%;
+  position:absolute;
+  top:200px;
+}
+
+.leaf.left{
+  left:-80px;
+  transform:rotate(-25deg);
+}
+
+.leaf.right{
+  right:-80px;
+  transform:rotate(25deg);
+}
+
+/* Luz mágica pequeña */
+
+#light{
+  width:10px;
+  height:10px;
+  background:radial-gradient(circle,#fff8c4,#ffd700);
+  border-radius:50%;
+  position:absolute;
+  bottom:260px;
+  opacity:0;
+}
+
+#light.active{
+  animation:magicLight 3s ease forwards;
+}
+
+@keyframes magicLight{
+  0%{ opacity:0; transform:translateY(0) scale(0.5); }
+  30%{ opacity:1; }
+  100%{ opacity:0; transform:translateY(-450px) scale(2); }
+}
+
+/* Texto */
+
+#text{
+  position:absolute;
+  top:110px;
+  width:90%;
+  text-align:center;
+  font-size:30px;
+  font-weight:bold;
+  color:#ff66cc;
+  text-shadow:0 0 18px #ff33cc;
+}
+
+/* Canvas */
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
